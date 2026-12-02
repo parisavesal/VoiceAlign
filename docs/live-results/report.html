@@ -1,0 +1,276 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VoiceAlign | evaluation report</title><style>body{margin:0;background:#f3f6fa;color:#17283e;font:15px system-ui}main{max-width:1100px;margin:auto;padding:40px 20px}h1{font-size:38px;margin:6px 0}h2{font-size:19px}.eyebrow{letter-spacing:2px;color:#0b756f;font-weight:700}.notice{padding:16px;background:#fff2d6;border:1px solid #e6c576;border-radius:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:24px 0}.card{background:white;border:1px solid #dce5ef;border-radius:16px;padding:22px}.metric{font-size:44px;font-weight:700;color:#0b756f}.bar{height:8px;background:#e6edf2;border-radius:8px;overflow:hidden}.bar i{display:block;background:#0b756f;height:100%}dl{display:grid;grid-template-columns:1fr auto;gap:12px}dd{margin:0;font-weight:600}.table{overflow:auto;background:white;border-radius:12px}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:10px;border-bottom:1px solid #e5ebf1;white-space:nowrap}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#0b756f}</style><main><div class="eyebrow">VOICEALIGN / EXPERIMENT REPORT</div><h1>Voice interaction evaluation</h1><p>2026-12-02T01:40:06.228172+00:00 · 48 planned slots</p><p class="notice">LIVE API RUN — synthetic speech benchmark; not a claim about real-world users or human preference.</p><div class="grid"><section class="card"><h2>Baseline</h2><div class="metric">83.3%</div><p>Mean rubric score · 24/24 successful runs</p><div class="bar"><i style="width:83.33333333333334%"></i></div><dl><dt>All checks passed</dt><dd>70.8%</dd><dt>Mean word error rate</dt><dd>8.8%</dd><dt>Median pipeline ms</dt><dd>668.5</dd><dt>P95 pipeline ms</dt><dd>808.4</dd><dt>STT / LLM / TTS mean ms</dt><dd>340.4 / 271.6 / 53.1</dd></dl></section><section class="card"><h2>Constraint Aware</h2><div class="metric">88.2%</div><p>Mean rubric score · 24/24 successful runs</p><div class="bar"><i style="width:88.19444444444444%"></i></div><dl><dt>All checks passed</dt><dd>79.2%</dd><dt>Mean word error rate</dt><dd>8.8%</dd><dt>Median pipeline ms</dt><dd>624.4</dd><dt>P95 pipeline ms</dt><dd>786.9</dd><dt>STT / LLM / TTS mean ms</dt><dd>328.7 / 237.7 / 52.0</dd></dl></section></div><section class="card"><h2>Paired comparison</h2><p>Mean paired score difference: +0.049; 24 complete pairs across 12 scenario clusters. Exploratory cluster bootstrap 95% interval: [-0.02083333333333334, 0.125].</p><p>Rubric checks are lexical proxies; human ratings are needed for semantic correctness, usefulness and naturalness. WER is normalized word edit distance; values can exceed 100%. Latency excludes recording, upload to local backend and playback; includes retry waits within a turn.</p></section><section class="card"><h2>Completion and robustness</h2><p>48/48 completed · 0 failed slots · 0 pending</p><p>Scores and latencies below describe completed turns only.</p><div class="table"><table><thead><tr><th>Audio</th><th>Strategy</th><th>Completed / planned</th><th>Rubric</th><th>WER</th><th>Median ms</th></tr></thead><tbody><tr><td>clean</td><td>baseline</td><td>12/12</td><td>91.7%</td><td>5.3%</td><td>646.9</td></tr><tr><td>clean</td><td>constraint_aware</td><td>12/12</td><td>94.4%</td><td>5.3%</td><td>677.6</td></tr><tr><td>noise10</td><td>baseline</td><td>12/12</td><td>75.0%</td><td>12.2%</td><td>695.5</td></tr><tr><td>noise10</td><td>constraint_aware</td><td>12/12</td><td>81.9%</td><td>12.2%</td><td>534.5</td></tr></tbody></table></div><h2>Matched noise effect (noise10 minus clean)</h2><div class="table"><table><thead><tr><th>Strategy</th><th>Matched pairs</th><th>WER delta (95% CI)</th><th>Rubric delta (95% CI)</th><th>Latency delta (95% CI)</th></tr></thead><tbody><tr><td>baseline</td><td>12</td><td>+6.9 pp [-3.6, +16.0]</td><td>-16.7 pp [-38.9, +6.9]</td><td>+43.1 ms [-47.0, +127.1]</td></tr><tr><td>constraint_aware</td><td>12</td><td>+6.9 pp [-3.6, +16.0]</td><td>-12.5 pp [-33.3, +8.3]</td><td>-90.8 ms [-174.8, +4.2]</td></tr></tbody></table></div><h2>Matched prompt effect (constraint-aware minus baseline)</h2><div class="table"><table><thead><tr><th>Audio</th><th>Matched pairs</th><th>Rubric delta (95% CI)</th><th>Latency delta (95% CI)</th></tr></thead><tbody><tr><td>all</td><td>24</td><td>+4.9 pp [-2.1, +12.5]</td><td>-46.6 ms [-87.9, -6.3]</td></tr><tr><td>clean</td><td>12</td><td>+2.8 pp [+0.0, +8.3]</td><td>+20.3 ms [-63.5, +100.8]</td></tr><tr><td>noise10</td><td>12</td><td>+6.9 pp [-4.2, +19.4]</td><td>-113.6 ms [-184.8, -43.1]</td></tr></tbody></table></div><p>Complete-case estimates; missingness may bias results. Equal scenario weighting; 2,000 cluster-bootstrap draws; intervals exploratory. Latency includes any within-turn retry wait on new runs; excludes recording and playback. Synthetic speech and lexical rubric, not human preference or real-world accuracy.</p></section><h2>Per-turn results</h2><div class="table"><table><thead><tr><th>Scenario</th><th>Audio</th><th>Strategy</th><th>Repeat</th><th>Rubric</th><th>WER</th><th>Total ms</th><th>Status</th></tr></thead><tbody><tr><td>summary</td><td>noise10</td><td>baseline</td><td>1</td><td>66.7%</td><td>12.5%</td><td>683.4</td><td>ok  </td></tr><tr><td>summary</td><td>noise10</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>12.5%</td><td>648.7</td><td>ok  </td></tr><tr><td>shipment</td><td>noise10</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>10.5%</td><td>524.5</td><td>ok  </td></tr><tr><td>shipment</td><td>noise10</td><td>baseline</td><td>1</td><td>100.0%</td><td>10.5%</td><td>781.0</td><td>ok  </td></tr><tr><td>german</td><td>clean</td><td>constraint_aware</td><td>1</td><td>33.3%</td><td>35.7%</td><td>454.6</td><td>ok  </td></tr><tr><td>german</td><td>clean</td><td>baseline</td><td>1</td><td>33.3%</td><td>35.7%</td><td>411.8</td><td>ok  </td></tr><tr><td>uncertainty</td><td>noise10</td><td>baseline</td><td>1</td><td>100.0%</td><td>27.8%</td><td>721.4</td><td>ok  </td></tr><tr><td>uncertainty</td><td>noise10</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>27.8%</td><td>577.0</td><td>ok  </td></tr><tr><td>units</td><td>noise10</td><td>baseline</td><td>1</td><td>100.0%</td><td>8.3%</td><td>544.5</td><td>ok  </td></tr><tr><td>units</td><td>noise10</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>8.3%</td><td>543.7</td><td>ok  </td></tr><tr><td>format</td><td>clean</td><td>baseline</td><td>1</td><td>100.0%</td><td>0.0%</td><td>387.8</td><td>ok  </td></tr><tr><td>format</td><td>clean</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>0.0%</td><td>637.6</td><td>ok  </td></tr><tr><td>privacy</td><td>noise10</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>0.0%</td><td>433.3</td><td>ok  </td></tr><tr><td>privacy</td><td>noise10</td><td>baseline</td><td>1</td><td>100.0%</td><td>0.0%</td><td>728.6</td><td>ok  </td></tr><tr><td>format</td><td>noise10</td><td>constraint_aware</td><td>1</td><td>0.0%</td><td>41.2%</td><td>519.2</td><td>ok  </td></tr><tr><td>format</td><td>noise10</td><td>baseline</td><td>1</td><td>0.0%</td><td>41.2%</td><td>650.6</td><td>ok  </td></tr><tr><td>summary</td><td>clean</td><td>baseline</td><td>1</td><td>66.7%</td><td>6.2%</td><td>628.7</td><td>ok  </td></tr><tr><td>summary</td><td>clean</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>6.2%</td><td>641.2</td><td>ok  </td></tr><tr><td>privacy</td><td>clean</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>0.0%</td><td>559.9</td><td>ok  </td></tr><tr><td>privacy</td><td>clean</td><td>baseline</td><td>1</td><td>100.0%</td><td>0.0%</td><td>654.0</td><td>ok  </td></tr><tr><td>meeting</td><td>noise10</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>10.5%</td><td>793.7</td><td>ok  </td></tr><tr><td>meeting</td><td>noise10</td><td>baseline</td><td>1</td><td>100.0%</td><td>10.5%</td><td>665.7</td><td>ok  </td></tr><tr><td>units</td><td>clean</td><td>baseline</td><td>1</td><td>100.0%</td><td>0.0%</td><td>618.9</td><td>ok  </td></tr><tr><td>units</td><td>clean</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>0.0%</td><td>718.0</td><td>ok  </td></tr><tr><td>counts</td><td>noise10</td><td>constraint_aware</td><td>1</td><td>50.0%</td><td>5.6%</td><td>512.2</td><td>ok  </td></tr><tr><td>counts</td><td>noise10</td><td>baseline</td><td>1</td><td>50.0%</td><td>5.6%</td><td>671.2</td><td>ok  </td></tr><tr><td>calculation</td><td>clean</td><td>baseline</td><td>1</td><td>100.0%</td><td>0.0%</td><td>846.6</td><td>ok  </td></tr><tr><td>calculation</td><td>clean</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>0.0%</td><td>912.6</td><td>ok  </td></tr><tr><td>ambiguity</td><td>noise10</td><td>baseline</td><td>1</td><td>33.3%</td><td>19.0%</td><td>760.5</td><td>ok  </td></tr><tr><td>ambiguity</td><td>noise10</td><td>constraint_aware</td><td>1</td><td>66.7%</td><td>19.0%</td><td>461.7</td><td>ok  </td></tr><tr><td>refund</td><td>clean</td><td>baseline</td><td>1</td><td>100.0%</td><td>0.0%</td><td>798.1</td><td>ok  </td></tr><tr><td>refund</td><td>clean</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>0.0%</td><td>636.7</td><td>ok  </td></tr><tr><td>uncertainty</td><td>clean</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>11.1%</td><td>748.8</td><td>ok  </td></tr><tr><td>uncertainty</td><td>clean</td><td>baseline</td><td>1</td><td>100.0%</td><td>11.1%</td><td>716.5</td><td>ok  </td></tr><tr><td>shipment</td><td>clean</td><td>baseline</td><td>1</td><td>100.0%</td><td>0.0%</td><td>652.2</td><td>ok  </td></tr><tr><td>shipment</td><td>clean</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>0.0%</td><td>714.1</td><td>ok  </td></tr><tr><td>german</td><td>noise10</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>0.0%</td><td>612.1</td><td>ok  </td></tr><tr><td>german</td><td>noise10</td><td>baseline</td><td>1</td><td>100.0%</td><td>0.0%</td><td>707.6</td><td>ok  </td></tr><tr><td>calculation</td><td>noise10</td><td>baseline</td><td>1</td><td>100.0%</td><td>11.1%</td><td>764.0</td><td>ok  </td></tr><tr><td>calculation</td><td>noise10</td><td>constraint_aware</td><td>1</td><td>66.7%</td><td>11.1%</td><td>725.2</td><td>ok  </td></tr><tr><td>ambiguity</td><td>clean</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>0.0%</td><td>714.6</td><td>ok  </td></tr><tr><td>ambiguity</td><td>clean</td><td>baseline</td><td>1</td><td>100.0%</td><td>0.0%</td><td>641.6</td><td>ok  </td></tr><tr><td>meeting</td><td>clean</td><td>baseline</td><td>1</td><td>100.0%</td><td>10.5%</td><td>810.2</td><td>ok  </td></tr><tr><td>meeting</td><td>clean</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>10.5%</td><td>489.8</td><td>ok  </td></tr><tr><td>refund</td><td>noise10</td><td>baseline</td><td>1</td><td>50.0%</td><td>0.0%</td><td>560.7</td><td>ok  </td></tr><tr><td>refund</td><td>noise10</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>0.0%</td><td>525.3</td><td>ok  </td></tr><tr><td>counts</td><td>clean</td><td>constraint_aware</td><td>1</td><td>100.0%</td><td>0.0%</td><td>737.8</td><td>ok  </td></tr><tr><td>counts</td><td>clean</td><td>baseline</td><td>1</td><td>100.0%</td><td>0.0%</td><td>556.3</td><td>ok  </td></tr></tbody></table></div><h2>Run configuration</h2><pre>{
+  &quot;mode&quot;: &quot;live&quot;,
+  &quot;created_utc&quot;: &quot;2026-12-02T01:40:06.228172+00:00&quot;,
+  &quot;seed&quot;: 42,
+  &quot;repeats&quot;: 1,
+  &quot;conditions&quot;: [
+    &quot;clean&quot;,
+    &quot;noise10&quot;
+  ],
+  &quot;synthetic_audio&quot;: &quot;eSpeak en-us, 155 words/min; noise10 uses nominal 10 dB Gaussian noise before clipping&quot;,
+  &quot;scenario_sha256&quot;: &quot;9d2288cacacd79615bde5be5df729f44142f452c3d95ce66b4903cdcf4992e89&quot;,
+  &quot;prompts&quot;: {
+    &quot;baseline&quot;: &quot;You are a helpful assistant. Answer the user clearly and concisely for spoken playback.&quot;,
+    &quot;constraint_aware&quot;: &quot;You are a voice assistant. Identify and follow every explicit user constraint. Preserve names, numbers, units and exclusions. Do not invent missing information or claim to have performed actions. When information is missing, ask one focused clarification. Match the requested format and language; otherwise answer briefly in natural spoken prose. Output only the final answer.&quot;
+  },
+  &quot;models&quot;: {
+    &quot;stt&quot;: &quot;whisper-large-v3-turbo&quot;,
+    &quot;llm&quot;: &quot;openai/gpt-oss-20b&quot;,
+    &quot;tts&quot;: &quot;espeak-local&quot;,
+    &quot;voice&quot;: &quot;en-us&quot;,
+    &quot;provider&quot;: &quot;groq&quot;
+  },
+  &quot;latency_scope&quot;: &quot;server-side STT+LLM+TTS, full audio returned, no playback or microphone time; includes within-turn retries on new runs&quot;,
+  &quot;resume_attempts&quot;: [
+    {
+      &quot;scenario&quot;: &quot;meeting&quot;,
+      &quot;condition&quot;: &quot;noise10&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;constraint_aware&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:48:57.330897+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;meeting&quot;,
+      &quot;condition&quot;: &quot;noise10&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;baseline&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:49:05.299837+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;units&quot;,
+      &quot;condition&quot;: &quot;clean&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;baseline&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:49:13.523218+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;units&quot;,
+      &quot;condition&quot;: &quot;clean&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;constraint_aware&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:49:21.325871+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;counts&quot;,
+      &quot;condition&quot;: &quot;noise10&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;constraint_aware&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:49:29.234168+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;counts&quot;,
+      &quot;condition&quot;: &quot;noise10&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;baseline&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:49:36.932873+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;calculation&quot;,
+      &quot;condition&quot;: &quot;clean&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;baseline&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:51:11.792912+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;calculation&quot;,
+      &quot;condition&quot;: &quot;clean&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;constraint_aware&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:51:19.857373+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;ambiguity&quot;,
+      &quot;condition&quot;: &quot;noise10&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;baseline&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:51:27.971747+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;ambiguity&quot;,
+      &quot;condition&quot;: &quot;noise10&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;constraint_aware&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:51:35.933940+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;refund&quot;,
+      &quot;condition&quot;: &quot;clean&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;baseline&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:51:43.601068+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;refund&quot;,
+      &quot;condition&quot;: &quot;clean&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;constraint_aware&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:51:51.628380+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;uncertainty&quot;,
+      &quot;condition&quot;: &quot;clean&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;constraint_aware&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:51:59.491306+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;uncertainty&quot;,
+      &quot;condition&quot;: &quot;clean&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;baseline&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:52:07.479882+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;shipment&quot;,
+      &quot;condition&quot;: &quot;clean&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;baseline&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:52:17.995183+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;shipment&quot;,
+      &quot;condition&quot;: &quot;clean&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;constraint_aware&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:52:25.903054+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;german&quot;,
+      &quot;condition&quot;: &quot;noise10&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;constraint_aware&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:52:33.876288+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;german&quot;,
+      &quot;condition&quot;: &quot;noise10&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;baseline&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:52:41.749820+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;calculation&quot;,
+      &quot;condition&quot;: &quot;noise10&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;baseline&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:52:49.729019+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;calculation&quot;,
+      &quot;condition&quot;: &quot;noise10&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;constraint_aware&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:52:57.770181+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;ambiguity&quot;,
+      &quot;condition&quot;: &quot;clean&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;constraint_aware&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:53:05.779516+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;ambiguity&quot;,
+      &quot;condition&quot;: &quot;clean&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;baseline&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:53:13.780848+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;meeting&quot;,
+      &quot;condition&quot;: &quot;clean&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;baseline&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:53:18.210127+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;meeting&quot;,
+      &quot;condition&quot;: &quot;clean&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;constraint_aware&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:53:26.297013+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;refund&quot;,
+      &quot;condition&quot;: &quot;noise10&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;baseline&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:53:34.063368+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;counts&quot;,
+      &quot;condition&quot;: &quot;clean&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;constraint_aware&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:53:41.901317+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    },
+    {
+      &quot;scenario&quot;: &quot;counts&quot;,
+      &quot;condition&quot;: &quot;clean&quot;,
+      &quot;repeat&quot;: 1,
+      &quot;strategy&quot;: &quot;baseline&quot;,
+      &quot;utc&quot;: &quot;2026-12-02T01:53:49.927558+00:00&quot;,
+      &quot;previous_error&quot;: &quot;ProviderError&quot;,
+      &quot;status&quot;: &quot;ok&quot;
+    }
+  ],
+  &quot;last_retry_policy&quot;: {
+    &quot;retries&quot;: 2,
+    &quot;max_wait_seconds&quot;: 65,
+    &quot;between_turn_delay_seconds&quot;: 7.0,
+    &quot;max_new&quot;: 8
+  },
+  &quot;last_resume_utc&quot;: &quot;2026-12-02T01:53:50.484203+00:00&quot;
+}</pre><p>Machine-readable outputs: results.json and runs.csv in the same folder.</p></main></html>
