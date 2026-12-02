@@ -1,4 +1,3 @@
-# VoiceAlign[README.md](https://github.com/user-attachments/files/35716793/README.1.md)
 # VoiceAlign
 
 **An instrumented voice-AI interaction and alignment research prototype.**

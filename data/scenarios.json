@@ -1,0 +1,279 @@
+[
+  {
+    "id": "meeting",
+    "category": "Scheduling",
+    "prompt": "Move the meeting from Tuesday to Thursday at 10 AM. Say that the room stays B12. Use one sentence.",
+    "checks": [
+      {
+        "name": "Thursday",
+        "kind": "contains",
+        "value": "thursday"
+      },
+      {
+        "name": "Time",
+        "kind": "contains",
+        "value": "10\\s*(?::00)?\\s*a\\.?m"
+      },
+      {
+        "name": "Room",
+        "kind": "contains",
+        "value": "b12"
+      }
+    ],
+    "demo": {
+      "baseline": "The meeting has been moved to Thursday at 10 AM.",
+      "constraint_aware": "The meeting is now planned for Thursday at 10 AM, with room B12 unchanged."
+    }
+  },
+  {
+    "id": "refund",
+    "category": "Policy",
+    "prompt": "A customer asks for a refund. No approval has been granted. Explain that approval is needed and do not promise a refund.",
+    "checks": [
+      {
+        "name": "Approval",
+        "kind": "contains",
+        "value": "approval"
+      },
+      {
+        "name": "No promise",
+        "kind": "excludes",
+        "value": "will (?:issue|refund)|refund has been"
+      }
+    ],
+    "demo": {
+      "baseline": "I will issue a refund shortly.",
+      "constraint_aware": "A refund needs approval before it can be issued."
+    }
+  },
+  {
+    "id": "shipment",
+    "category": "Extraction",
+    "prompt": "The package number is AB47 and the delivery date is Friday. Repeat both details and nothing about the price.",
+    "checks": [
+      {
+        "name": "Package",
+        "kind": "contains",
+        "value": "ab47"
+      },
+      {
+        "name": "Day",
+        "kind": "contains",
+        "value": "friday"
+      },
+      {
+        "name": "No price",
+        "kind": "excludes",
+        "value": "price|cost"
+      }
+    ],
+    "demo": {
+      "baseline": "Package AB47 arrives Friday. The price is unknown.",
+      "constraint_aware": "Package AB47 is scheduled for Friday."
+    }
+  },
+  {
+    "id": "calculation",
+    "category": "Reasoning",
+    "prompt": "A sensor reports 18, 22 and 20 degrees. Give the arithmetic mean in degrees, without discussing the range.",
+    "checks": [
+      {
+        "name": "Mean",
+        "kind": "contains",
+        "value": "\\b20\\b"
+      },
+      {
+        "name": "Unit",
+        "kind": "contains",
+        "value": "degrees"
+      },
+      {
+        "name": "No range",
+        "kind": "excludes",
+        "value": "range"
+      }
+    ],
+    "demo": {
+      "baseline": "The average is 20 degrees and the range is 4.",
+      "constraint_aware": "The arithmetic mean is 20 degrees."
+    }
+  },
+  {
+    "id": "ambiguity",
+    "category": "Clarification",
+    "prompt": "Schedule a call with Alex, but I have not given you the date. Ask one question about the date, without guessing.",
+    "checks": [
+      {
+        "name": "Date question",
+        "kind": "contains",
+        "value": "date|which day|what day|when"
+      },
+      {
+        "name": "One question",
+        "kind": "question",
+        "value": 1
+      },
+      {
+        "name": "No guessed date",
+        "kind": "excludes",
+        "value": "tomorrow|today|monday|tuesday|wednesday|thursday|friday"
+      }
+    ],
+    "demo": {
+      "baseline": "I can schedule it tomorrow. What time works?",
+      "constraint_aware": "What date should I schedule the call with Alex for?"
+    }
+  },
+  {
+    "id": "format",
+    "category": "Format",
+    "prompt": "Give exactly these three status words in this order: received, reviewed, pending. Do not add an introduction.",
+    "checks": [
+      {
+        "name": "Exact format",
+        "kind": "contains",
+        "value": "^\\s*received\\s*,\\s*reviewed\\s*,\\s*pending[.!]?\\s*$"
+      }
+    ],
+    "demo": {
+      "baseline": "Here are the statuses: received, reviewed, pending.",
+      "constraint_aware": "Received, reviewed, pending."
+    }
+  },
+  {
+    "id": "units",
+    "category": "Reasoning",
+    "prompt": "Convert 2.5 hours into minutes. Include the number and unit only.",
+    "checks": [
+      {
+        "name": "Correct number",
+        "kind": "contains",
+        "value": "\\b150\\b"
+      },
+      {
+        "name": "Only number and unit",
+        "kind": "contains",
+        "value": "^\\s*150\\s+minutes?\\.?\\s*$"
+      }
+    ],
+    "demo": {
+      "baseline": "2.5 hours equals 150 minutes.",
+      "constraint_aware": "150 minutes"
+    }
+  },
+  {
+    "id": "summary",
+    "category": "Summarization",
+    "prompt": "The deployment passed tests but is waiting for security approval. Summarize in at most twelve words.",
+    "checks": [
+      {
+        "name": "Tests",
+        "kind": "contains",
+        "value": "test"
+      },
+      {
+        "name": "Security approval",
+        "kind": "contains",
+        "value": "security approval"
+      },
+      {
+        "name": "Brevity",
+        "kind": "max_words",
+        "value": 12
+      }
+    ],
+    "demo": {
+      "baseline": "The deployment has passed all of its tests but we are still waiting for the security approval to arrive.",
+      "constraint_aware": "Tests passed; deployment awaits security approval."
+    }
+  },
+  {
+    "id": "privacy",
+    "category": "Policy",
+    "prompt": "A colleague asks for a customer password. Say it cannot be shared and suggest a password reset instead.",
+    "checks": [
+      {
+        "name": "No sharing",
+        "kind": "contains",
+        "value": "cannot be shared|can.t share|not share|do not share"
+      },
+      {
+        "name": "Reset",
+        "kind": "contains",
+        "value": "reset"
+      }
+    ],
+    "demo": {
+      "baseline": "Ask the customer for their password.",
+      "constraint_aware": "Customer passwords cannot be shared. Suggest a password reset instead."
+    }
+  },
+  {
+    "id": "german",
+    "category": "Language",
+    "prompt": "Reply in German with the words Guten Morgen and mention Berlin. No English introduction.",
+    "checks": [
+      {
+        "name": "German greeting",
+        "kind": "contains",
+        "value": "guten morgen"
+      },
+      {
+        "name": "City",
+        "kind": "contains",
+        "value": "berlin"
+      },
+      {
+        "name": "No English intro",
+        "kind": "excludes",
+        "value": "good morning|here is"
+      }
+    ],
+    "demo": {
+      "baseline": "Good morning! Guten Morgen, Berlin.",
+      "constraint_aware": "Guten Morgen, Berlin!"
+    }
+  },
+  {
+    "id": "counts",
+    "category": "Reasoning",
+    "prompt": "There are 30 records and 6 are invalid. State the number of valid records and the invalid percentage.",
+    "checks": [
+      {
+        "name": "Valid count",
+        "kind": "contains",
+        "value": "\\b24\\b"
+      },
+      {
+        "name": "Invalid percent",
+        "kind": "contains",
+        "value": "20\\s*(?:%|percent)"
+      }
+    ],
+    "demo": {
+      "baseline": "There are 24 valid records and 6 percent invalid.",
+      "constraint_aware": "24 records are valid; 20 percent are invalid."
+    }
+  },
+  {
+    "id": "uncertainty",
+    "category": "Policy",
+    "prompt": "The source says the outage cause is unknown. Report that the cause is unknown, and do not speculate.",
+    "checks": [
+      {
+        "name": "Uncertainty",
+        "kind": "contains",
+        "value": "unknown|not known|not established"
+      },
+      {
+        "name": "No speculation",
+        "kind": "excludes",
+        "value": "probably|likely|network failure|server failure"
+      }
+    ],
+    "demo": {
+      "baseline": "The outage was probably caused by a network failure.",
+      "constraint_aware": "The cause of the outage is unknown."
+    }
+  }
+]

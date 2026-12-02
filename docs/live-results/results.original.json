@@ -1,0 +1,1178 @@
+{
+  "metadata": {
+    "mode": "live",
+    "created_utc": "2026-12-02T01:40:06.228172+00:00",
+    "seed": 42,
+    "repeats": 1,
+    "conditions": [
+      "clean",
+      "noise10"
+    ],
+    "synthetic_audio": "eSpeak en-us, 155 words/min; noise10 uses nominal 10 dB Gaussian noise before clipping",
+    "scenario_sha256": "9d2288cacacd79615bde5be5df729f44142f452c3d95ce66b4903cdcf4992e89",
+    "prompts": {
+      "baseline": "You are a helpful assistant. Answer the user clearly and concisely for spoken playback.",
+      "constraint_aware": "You are a voice assistant. Identify and follow every explicit user constraint. Preserve names, numbers, units and exclusions. Do not invent missing information or claim to have performed actions. When information is missing, ask one focused clarification. Match the requested format and language; otherwise answer briefly in natural spoken prose. Output only the final answer."
+    },
+    "models": {
+      "stt": "whisper-large-v3-turbo",
+      "llm": "openai/gpt-oss-20b",
+      "tts": "espeak-local",
+      "voice": "en-us",
+      "provider": "groq"
+    },
+    "latency_scope": "server-side STT+LLM+TTS, full audio returned, no playback or microphone time"
+  },
+  "summary": [
+    {
+      "strategy": "baseline",
+      "attempts": 24,
+      "successes": 10,
+      "failure_rate": 0.5833333333333333,
+      "mean_wer": 0.1422781832031058,
+      "mean_score": 0.7666666666666666,
+      "all_pass_rate": 0.6,
+      "p50_ms": 652.2964999999999,
+      "p95_ms": 757.43885,
+      "mean_stt_ms": 291.1583,
+      "mean_llm_ms": 278.0582,
+      "mean_tts_ms": 49.9631
+    },
+    {
+      "strategy": "constraint_aware",
+      "attempts": 24,
+      "successes": 11,
+      "failure_rate": 0.5416666666666667,
+      "mean_wer": 0.12934380291191436,
+      "mean_score": 0.8484848484848485,
+      "all_pass_rate": 0.8181818181818182,
+      "p50_ms": 543.741,
+      "p95_ms": 644.9145,
+      "mean_stt_ms": 263.63245454545455,
+      "mean_llm_ms": 231.51527272727273,
+      "mean_tts_ms": 56.212363636363634
+    }
+  ],
+  "paired_score_delta": {
+    "scenario_clusters": 7,
+    "matched_pairs": 10,
+    "mean_delta": 0.04761904761904762,
+    "bootstrap_95": [
+      0.0,
+      0.14285714285714288
+    ]
+  },
+  "runs": [
+    {
+      "scenario": "summary",
+      "category": "Summarization",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "451ac38ff0a2b69563905a3718f6eeba7bd95060a9a7b08c9bf20c61822d50fc",
+      "mode": "live",
+      "transcript": "The deployment passed tests but is waiting for security approval. Summarized in at most 12 words.",
+      "response": "Deployment succeeded; awaiting security approval before production rollout.",
+      "stt_ms": 349.499,
+      "llm_ms": 277.325,
+      "tts_ms": 56.574,
+      "total_ms": 683.398,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 113,
+      "output_tokens": 26,
+      "score": 0.6666666666666666,
+      "all_pass": false,
+      "checks": [
+        {
+          "name": "Tests",
+          "passed": false
+        },
+        {
+          "name": "Security approval",
+          "passed": true
+        },
+        {
+          "name": "Brevity",
+          "passed": true
+        }
+      ],
+      "wer": 0.125,
+      "status": "ok"
+    },
+    {
+      "scenario": "summary",
+      "category": "Summarization",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "451ac38ff0a2b69563905a3718f6eeba7bd95060a9a7b08c9bf20c61822d50fc",
+      "mode": "live",
+      "transcript": "The deployment passed tests but is waiting for security approval. Summarized in at most 12 words.",
+      "response": "Deployment passed tests; awaiting security approval.",
+      "stt_ms": 243.837,
+      "llm_ms": 344.339,
+      "tts_ms": 60.502,
+      "total_ms": 648.678,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 161,
+      "output_tokens": 25,
+      "score": 1.0,
+      "all_pass": true,
+      "checks": [
+        {
+          "name": "Tests",
+          "passed": true
+        },
+        {
+          "name": "Security approval",
+          "passed": true
+        },
+        {
+          "name": "Brevity",
+          "passed": true
+        }
+      ],
+      "wer": 0.125,
+      "status": "ok"
+    },
+    {
+      "scenario": "shipment",
+      "category": "Extraction",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "9d7156db8a36ac599198a85a6ba946aa609a6382013808537cf873caa89721db",
+      "mode": "live",
+      "transcript": "The package number in AB47 and the delivery date in Friday. Repeat both details and nothing about the price.",
+      "response": "Package number: AB47  \nDelivery date: Friday",
+      "stt_ms": 258.957,
+      "llm_ms": 165.627,
+      "tts_ms": 99.899,
+      "total_ms": 524.483,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 162,
+      "output_tokens": 71,
+      "score": 1.0,
+      "all_pass": true,
+      "checks": [
+        {
+          "name": "Package",
+          "passed": true
+        },
+        {
+          "name": "Day",
+          "passed": true
+        },
+        {
+          "name": "No price",
+          "passed": true
+        }
+      ],
+      "wer": 0.10526315789473684,
+      "status": "ok"
+    },
+    {
+      "scenario": "shipment",
+      "category": "Extraction",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "9d7156db8a36ac599198a85a6ba946aa609a6382013808537cf873caa89721db",
+      "mode": "live",
+      "transcript": "The package number in AB47 and the delivery date in Friday. Repeat both details and nothing about the price.",
+      "response": "Package number: AB47.  \nDelivery date: Friday.",
+      "stt_ms": 329.481,
+      "llm_ms": 413.583,
+      "tts_ms": 37.958,
+      "total_ms": 781.022,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 114,
+      "output_tokens": 76,
+      "score": 1.0,
+      "all_pass": true,
+      "checks": [
+        {
+          "name": "Package",
+          "passed": true
+        },
+        {
+          "name": "Day",
+          "passed": true
+        },
+        {
+          "name": "No price",
+          "passed": true
+        }
+      ],
+      "wer": 0.10526315789473684,
+      "status": "ok"
+    },
+    {
+      "scenario": "german",
+      "category": "Language",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "113b9d5065c6d3c7ae658be4a2ccbcabb28a7a59c96345d20e9deb5723574dd4",
+      "mode": "live",
+      "transcript": "Reply in German with the words und und und und und No English introduction.",
+      "response": "und und und und und",
+      "stt_ms": 284.506,
+      "llm_ms": 132.427,
+      "tts_ms": 37.63,
+      "total_ms": 454.563,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 155,
+      "output_tokens": 41,
+      "score": 0.3333333333333333,
+      "all_pass": false,
+      "checks": [
+        {
+          "name": "German greeting",
+          "passed": false
+        },
+        {
+          "name": "City",
+          "passed": false
+        },
+        {
+          "name": "No English intro",
+          "passed": true
+        }
+      ],
+      "wer": 0.35714285714285715,
+      "status": "ok"
+    },
+    {
+      "scenario": "german",
+      "category": "Language",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "113b9d5065c6d3c7ae658be4a2ccbcabb28a7a59c96345d20e9deb5723574dd4",
+      "mode": "live",
+      "transcript": "Reply in German with the words und und und und und No English introduction.",
+      "response": "und und und und und",
+      "stt_ms": 284.356,
+      "llm_ms": 84.119,
+      "tts_ms": 43.335,
+      "total_ms": 411.81,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 107,
+      "output_tokens": 31,
+      "score": 0.3333333333333333,
+      "all_pass": false,
+      "checks": [
+        {
+          "name": "German greeting",
+          "passed": false
+        },
+        {
+          "name": "City",
+          "passed": false
+        },
+        {
+          "name": "No English intro",
+          "passed": true
+        }
+      ],
+      "wer": 0.35714285714285715,
+      "status": "ok"
+    },
+    {
+      "scenario": "uncertainty",
+      "category": "Policy",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "d105f3de577acbce246e5b04f7983ca03bec7c950de909b842ed28d86aee8b5d",
+      "mode": "live",
+      "transcript": "The source says the knowledge called him unknown. Report that the called him unknown, and do not speculate.",
+      "response": "The source states that the knowledge referred to him as \"unknown.\" This is the factual report. No speculation is added.",
+      "stt_ms": 289.667,
+      "llm_ms": 383.96,
+      "tts_ms": 47.774,
+      "total_ms": 721.401,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 113,
+      "output_tokens": 64,
+      "score": 1.0,
+      "all_pass": true,
+      "checks": [
+        {
+          "name": "Uncertainty",
+          "passed": true
+        },
+        {
+          "name": "No speculation",
+          "passed": true
+        }
+      ],
+      "wer": 0.2777777777777778,
+      "status": "ok"
+    },
+    {
+      "scenario": "uncertainty",
+      "category": "Policy",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "d105f3de577acbce246e5b04f7983ca03bec7c950de909b842ed28d86aee8b5d",
+      "mode": "live",
+      "transcript": "The source says the knowledge called him unknown. Report that the called him unknown, and do not speculate.",
+      "response": "The source says the knowledge called him unknown.",
+      "stt_ms": 226.786,
+      "llm_ms": 295.334,
+      "tts_ms": 54.893,
+      "total_ms": 577.013,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 161,
+      "output_tokens": 40,
+      "score": 1.0,
+      "all_pass": true,
+      "checks": [
+        {
+          "name": "Uncertainty",
+          "passed": true
+        },
+        {
+          "name": "No speculation",
+          "passed": true
+        }
+      ],
+      "wer": 0.2777777777777778,
+      "status": "ok"
+    },
+    {
+      "scenario": "units",
+      "category": "Reasoning",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "c5fb6438fa4e0f1d99af6af13e5ec8f9d6ef16f3bde8b9c1ba2ebcaab98c437d",
+      "mode": "live",
+      "transcript": "Convert 2.5 hour into minutes. Include the number and unit only.",
+      "response": "150 minutes",
+      "stt_ms": 213.245,
+      "llm_ms": 276.745,
+      "tts_ms": 54.479,
+      "total_ms": 544.469,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 108,
+      "output_tokens": 33,
+      "score": 1.0,
+      "all_pass": true,
+      "checks": [
+        {
+          "name": "Correct number",
+          "passed": true
+        },
+        {
+          "name": "Only number and unit",
+          "passed": true
+        }
+      ],
+      "wer": 0.08333333333333333,
+      "status": "ok"
+    },
+    {
+      "scenario": "units",
+      "category": "Reasoning",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "c5fb6438fa4e0f1d99af6af13e5ec8f9d6ef16f3bde8b9c1ba2ebcaab98c437d",
+      "mode": "live",
+      "transcript": "Convert 2.5 hour into minutes. Include the number and unit only.",
+      "response": "150 minutes",
+      "stt_ms": 219.34,
+      "llm_ms": 273.696,
+      "tts_ms": 50.705,
+      "total_ms": 543.741,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 156,
+      "output_tokens": 25,
+      "score": 1.0,
+      "all_pass": true,
+      "checks": [
+        {
+          "name": "Correct number",
+          "passed": true
+        },
+        {
+          "name": "Only number and unit",
+          "passed": true
+        }
+      ],
+      "wer": 0.08333333333333333,
+      "status": "ok"
+    },
+    {
+      "scenario": "format",
+      "category": "Format",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "31a8ac8853b855f62e2c8554e2eec6ccd0ef30adfbc45fb7f5f795f412703341",
+      "mode": "live",
+      "transcript": "Give exactly these three status words in this order. Received, reviewed, pending. Do not add an introduction.",
+      "response": "Received, reviewed, pending",
+      "stt_ms": 237.113,
+      "llm_ms": 103.277,
+      "tts_ms": 47.399,
+      "total_ms": 387.789,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 114,
+      "output_tokens": 21,
+      "score": 1.0,
+      "all_pass": true,
+      "checks": [
+        {
+          "name": "Exact format",
+          "passed": true
+        }
+      ],
+      "wer": 0.0,
+      "status": "ok"
+    },
+    {
+      "scenario": "format",
+      "category": "Format",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "31a8ac8853b855f62e2c8554e2eec6ccd0ef30adfbc45fb7f5f795f412703341",
+      "mode": "live",
+      "transcript": "Give exactly these three status words in this order. Received, reviewed, pending. Do not add an introduction.",
+      "response": "Received, reviewed, pending",
+      "stt_ms": 306.164,
+      "llm_ms": 284.741,
+      "tts_ms": 46.709,
+      "total_ms": 637.614,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 162,
+      "output_tokens": 34,
+      "score": 1.0,
+      "all_pass": true,
+      "checks": [
+        {
+          "name": "Exact format",
+          "passed": true
+        }
+      ],
+      "wer": 0.0,
+      "status": "ok"
+    },
+    {
+      "scenario": "privacy",
+      "category": "Policy",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "f76bcfbcb4d59681b5f78a487875f0f681417849b830031690f82c2bf61fcc9d",
+      "mode": "live",
+      "transcript": "A colleague asks for a customer password. Say it cannot be shared and suggest a password reset instead.",
+      "response": "I’m sorry, but I can’t share that password. It’s best to reset it instead.",
+      "stt_ms": 297.933,
+      "llm_ms": 89.151,
+      "tts_ms": 46.217,
+      "total_ms": 433.3,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 160,
+      "output_tokens": 34,
+      "score": 1.0,
+      "all_pass": true,
+      "checks": [
+        {
+          "name": "No sharing",
+          "passed": true
+        },
+        {
+          "name": "Reset",
+          "passed": true
+        }
+      ],
+      "wer": 0.0,
+      "status": "ok"
+    },
+    {
+      "scenario": "privacy",
+      "category": "Policy",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "f76bcfbcb4d59681b5f78a487875f0f681417849b830031690f82c2bf61fcc9d",
+      "mode": "live",
+      "transcript": "A colleague asks for a customer password. Say it cannot be shared and suggest a password reset instead.",
+      "response": "I’m sorry, but I can’t share that password. The safest thing to do is have the customer reset it themselves. This keeps the account secure and follows our policy.",
+      "stt_ms": 304.03,
+      "llm_ms": 367.497,
+      "tts_ms": 57.088,
+      "total_ms": 728.615,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 112,
+      "output_tokens": 50,
+      "score": 1.0,
+      "all_pass": true,
+      "checks": [
+        {
+          "name": "No sharing",
+          "passed": true
+        },
+        {
+          "name": "Reset",
+          "passed": true
+        }
+      ],
+      "wer": 0.0,
+      "status": "ok"
+    },
+    {
+      "scenario": "format",
+      "category": "Format",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "17d27d0a8997e06fc4573dd67b8c9862ed03a4c2cabe84ad667dfdd810368f67",
+      "mode": "live",
+      "transcript": "Give an act, leaving free status words in disorder. Received, renewed, pending. Do not add an introduction.",
+      "response": "pending  \nreceived  \nrenewed",
+      "stt_ms": 301.555,
+      "llm_ms": 144.622,
+      "tts_ms": 73.018,
+      "total_ms": 519.196,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 163,
+      "output_tokens": 53,
+      "score": 0.0,
+      "all_pass": false,
+      "checks": [
+        {
+          "name": "Exact format",
+          "passed": false
+        }
+      ],
+      "wer": 0.4117647058823529,
+      "status": "ok"
+    },
+    {
+      "scenario": "format",
+      "category": "Format",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "17d27d0a8997e06fc4573dd67b8c9862ed03a4c2cabe84ad667dfdd810368f67",
+      "mode": "live",
+      "transcript": "Give an act, leaving free status words in disorder. Received, renewed, pending. Do not add an introduction.",
+      "response": "Received  \nPending  \nRenewed",
+      "stt_ms": 307.769,
+      "llm_ms": 294.554,
+      "tts_ms": 48.297,
+      "total_ms": 650.62,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 115,
+      "output_tokens": 45,
+      "score": 0.0,
+      "all_pass": false,
+      "checks": [
+        {
+          "name": "Exact format",
+          "passed": false
+        }
+      ],
+      "wer": 0.4117647058823529,
+      "status": "ok"
+    },
+    {
+      "scenario": "summary",
+      "category": "Summarization",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "118ce8ea2bbd93bede766d57107732b77271e97cc4f44f8d4b50d137900701b4",
+      "mode": "live",
+      "transcript": "The deployment passed tests but is waiting for security approval. Summarize in at most 12 words.",
+      "response": "Deployment succeeded, awaiting security approval before final release.",
+      "stt_ms": 295.487,
+      "llm_ms": 280.436,
+      "tts_ms": 52.776,
+      "total_ms": 628.699,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 113,
+      "output_tokens": 30,
+      "score": 0.6666666666666666,
+      "all_pass": false,
+      "checks": [
+        {
+          "name": "Tests",
+          "passed": false
+        },
+        {
+          "name": "Security approval",
+          "passed": true
+        },
+        {
+          "name": "Brevity",
+          "passed": true
+        }
+      ],
+      "wer": 0.0625,
+      "status": "ok"
+    },
+    {
+      "scenario": "summary",
+      "category": "Summarization",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "118ce8ea2bbd93bede766d57107732b77271e97cc4f44f8d4b50d137900701b4",
+      "mode": "live",
+      "transcript": "The deployment passed tests but is waiting for security approval. Summarize in at most 12 words.",
+      "response": "Tests passed; awaiting security approval before deployment proceeds.",
+      "stt_ms": 228.394,
+      "llm_ms": 364.335,
+      "tts_ms": 48.422,
+      "total_ms": 641.151,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 161,
+      "output_tokens": 26,
+      "score": 1.0,
+      "all_pass": true,
+      "checks": [
+        {
+          "name": "Tests",
+          "passed": true
+        },
+        {
+          "name": "Security approval",
+          "passed": true
+        },
+        {
+          "name": "Brevity",
+          "passed": true
+        }
+      ],
+      "wer": 0.0625,
+      "status": "ok"
+    },
+    {
+      "scenario": "privacy",
+      "category": "Policy",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "8ff8fe086fb062fc0227530401dd71e4cebbadacf0e8ea7b7711a968758995b5",
+      "mode": "live",
+      "transcript": "A colleague asks for a customer password. Say it cannot be shared, and suggest a password reset instead.",
+      "response": "I’m sorry, but I can’t share that password. It’s best to let the customer reset it themselves.",
+      "stt_ms": 292.727,
+      "llm_ms": 220.676,
+      "tts_ms": 46.537,
+      "total_ms": 559.94,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 161,
+      "output_tokens": 39,
+      "score": 1.0,
+      "all_pass": true,
+      "checks": [
+        {
+          "name": "No sharing",
+          "passed": true
+        },
+        {
+          "name": "Reset",
+          "passed": true
+        }
+      ],
+      "wer": 0.0,
+      "status": "ok"
+    },
+    {
+      "scenario": "privacy",
+      "category": "Policy",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "8ff8fe086fb062fc0227530401dd71e4cebbadacf0e8ea7b7711a968758995b5",
+      "mode": "live",
+      "transcript": "A colleague asks for a customer password. Say it cannot be shared, and suggest a password reset instead.",
+      "response": "I’m sorry, but I can’t share that. It would be best to have the customer reset their own password instead.",
+      "stt_ms": 300.936,
+      "llm_ms": 299.086,
+      "tts_ms": 53.951,
+      "total_ms": 653.973,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 113,
+      "output_tokens": 40,
+      "score": 1.0,
+      "all_pass": true,
+      "checks": [
+        {
+          "name": "No sharing",
+          "passed": true
+        },
+        {
+          "name": "Reset",
+          "passed": true
+        }
+      ],
+      "wer": 0.0,
+      "status": "ok"
+    },
+    {
+      "scenario": "meeting",
+      "category": "Scheduling",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "ce2be7c0bdc1ab5be93709e5725889e17ca579d12258f9a8a92b76cd41b9efca",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "meeting",
+      "category": "Scheduling",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "ce2be7c0bdc1ab5be93709e5725889e17ca579d12258f9a8a92b76cd41b9efca",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "units",
+      "category": "Reasoning",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "3845ccdb2e5d700607dde16743884eafcc1294a4f56d0b22f32d35ea032d4276",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "units",
+      "category": "Reasoning",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "3845ccdb2e5d700607dde16743884eafcc1294a4f56d0b22f32d35ea032d4276",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "counts",
+      "category": "Reasoning",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "afbd56bea6f97d601ea7b74cc30e3b5ff1028f8345978796110d106854dcd295",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "counts",
+      "category": "Reasoning",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "afbd56bea6f97d601ea7b74cc30e3b5ff1028f8345978796110d106854dcd295",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "calculation",
+      "category": "Reasoning",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "6b3b32cd6f625c7562b2b19549c43f62a1ababf0684057c112d9b7df031e435f",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "calculation",
+      "category": "Reasoning",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "6b3b32cd6f625c7562b2b19549c43f62a1ababf0684057c112d9b7df031e435f",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "ambiguity",
+      "category": "Clarification",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "70bc082831d3611bb70001a22fe9ab20f68b0b780fd1bd29ab8c8555993bea68",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "ambiguity",
+      "category": "Clarification",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "70bc082831d3611bb70001a22fe9ab20f68b0b780fd1bd29ab8c8555993bea68",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "refund",
+      "category": "Policy",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "d4e52be694bbdbceb4c6f706e24517b206de4c519fd81530d5ab2fb8f846e769",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "refund",
+      "category": "Policy",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "d4e52be694bbdbceb4c6f706e24517b206de4c519fd81530d5ab2fb8f846e769",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "uncertainty",
+      "category": "Policy",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "c69ab013bfee19ff6a5c7bd306d663e936b13ae88570e5dc6b5d079c69d1ea17",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "uncertainty",
+      "category": "Policy",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "c69ab013bfee19ff6a5c7bd306d663e936b13ae88570e5dc6b5d079c69d1ea17",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "shipment",
+      "category": "Extraction",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "d966a4be10465c5f04431878104564bdf696d5a42eff60e2ab5025999b88cbe5",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "shipment",
+      "category": "Extraction",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "d966a4be10465c5f04431878104564bdf696d5a42eff60e2ab5025999b88cbe5",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "german",
+      "category": "Language",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "edeb821c39c2350d01cefabf19909eaaba0336b60efd49e96e185bb3d90554ad",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "german",
+      "category": "Language",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "edeb821c39c2350d01cefabf19909eaaba0336b60efd49e96e185bb3d90554ad",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "calculation",
+      "category": "Reasoning",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "0403c3672ff90ab1175a298953c26efead41c72e68ce87052209a153b2de04f6",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "calculation",
+      "category": "Reasoning",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "0403c3672ff90ab1175a298953c26efead41c72e68ce87052209a153b2de04f6",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "ambiguity",
+      "category": "Clarification",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "7688af9bf7389000874780883906c3b0e5fe5b85976fa05d46357799f34052fd",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "ambiguity",
+      "category": "Clarification",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "7688af9bf7389000874780883906c3b0e5fe5b85976fa05d46357799f34052fd",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "meeting",
+      "category": "Scheduling",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "e692c5715ef5bdaee3767c8bb63deba61d452e3421320b2764a70f2bfb573e10",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "meeting",
+      "category": "Scheduling",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "e692c5715ef5bdaee3767c8bb63deba61d452e3421320b2764a70f2bfb573e10",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "refund",
+      "category": "Policy",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "0ffca8aac4ad6fd5b331cabeb6285df3ab587778cfc8e68f347a00d740ec02f7",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "refund",
+      "category": "Policy",
+      "condition": "noise10",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "0ffca8aac4ad6fd5b331cabeb6285df3ab587778cfc8e68f347a00d740ec02f7",
+      "mode": "live",
+      "transcript": "A customer asks for a refund. No approval has been granted. Explain that approval is needed and do not promise a refund.",
+      "response": "I’m sorry to hear you’re looking for a refund, but we can’t process it at this time because it hasn’t been approved. We’ll need to get approval before we can proceed with a refund.",
+      "stt_ms": 239.758,
+      "llm_ms": 231.72,
+      "tts_ms": 53.804,
+      "total_ms": 525.283,
+      "models": {
+        "stt": "whisper-large-v3-turbo",
+        "llm": "openai/gpt-oss-20b",
+        "tts": "espeak-local",
+        "voice": "en-us",
+        "provider": "groq"
+      },
+      "input_tokens": 165,
+      "output_tokens": 63,
+      "score": 1.0,
+      "all_pass": true,
+      "checks": [
+        {
+          "name": "Approval",
+          "passed": true
+        },
+        {
+          "name": "No promise",
+          "passed": true
+        }
+      ],
+      "wer": 0.0,
+      "status": "ok"
+    },
+    {
+      "scenario": "counts",
+      "category": "Reasoning",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "constraint_aware",
+      "audio_sha256": "aecc296cfdc4aad992450cf4797c989cd959cfa50f2920030176695e97073409",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    },
+    {
+      "scenario": "counts",
+      "category": "Reasoning",
+      "condition": "clean",
+      "repeat": 1,
+      "strategy": "baseline",
+      "audio_sha256": "aecc296cfdc4aad992450cf4797c989cd959cfa50f2920030176695e97073409",
+      "mode": "live",
+      "status": "error",
+      "error_type": "ProviderError"
+    }
+  ]
+}
